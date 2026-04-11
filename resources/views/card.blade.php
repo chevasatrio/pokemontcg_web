@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $card['name'] ?? 'Card Detail' }} - Pokemon TCG</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>🔴 {{ $card['name'] ?? 'Card Detail' }} - Pokemon TCG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #0c2340 0%, #1f3a88 45%, #0b1f3f 100%);
@@ -54,13 +56,45 @@
             margin-right: 0.5rem;
             margin-bottom: 0.5rem;
         }
+        .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+        .back-button-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        .card-title-section {
+            margin-bottom: 2rem;
+        }
+        .card-title-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
     <div class="container py-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <a href="/" class="btn btn-outline-light">Back to Search</a>
-            <h1 class="h3 text-white mb-0">{{ $card['name'] ?? 'Card Detail' }}</h1>
+        <div class="back-button-section">
+            @if(request()->has('from') && request('from') === 'search')
+                <a href="/search?q={{ urlencode(request('q')) }}&filter={{ urlencode(request('filter')) }}" class="btn btn-outline-light btn-lg">
+                    ← Back to Search Results
+                </a>
+            @else
+                <a href="/" class="btn btn-outline-light btn-lg">
+                    ← Back to Home
+                </a>
+            @endif
+        </div>
+        <div class="card-title-section">
+            <h1 class="text-white">{{ $card['name'] ?? 'Card Detail' }}</h1>
         </div>
 
         @if($card)

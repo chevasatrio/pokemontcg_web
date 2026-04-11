@@ -1,0 +1,101 @@
+/* Home.css - React Component Styles */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+.pokemon-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+}
+
+.pokemon-title::before {
+    content: '🔴';
+    margin-right: 10px;
+    animation: bounce 0.6s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d1b2a 0%, #1f4068 45%, #16213e 100%);
+    color: #f8f9fa;
+}
+
+.hero {
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.hero-title {
+    text-shadow: 0 4px 20px rgba(0,0,0,.45);
+}
+
+.btn-primary {
+    background-color: #ffcb05;
+    border-color: #ffcb05;
+    color: #1f3b68;
+}
+
+.btn-primary:hover {
+    background-color: #ffd84d;
+    border-color: #ffd84d;
+}
+
+.form-control {
+    min-height: 56px;
+    border-radius: 0.75rem;
+}
+
+.search-button {
+    border-radius: 0.75rem;
+}
+
+.example-section {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.example-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 203, 5, 0.3);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.example-card:hover {
+    background: rgba(255, 203, 5, 0.1);
+    border-color: #ffcb05;
+    transform: translateY(-4px);
+}
+
+.example-title {
+    color: #ffcb05;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.example-desc {
+    color: #b0b0b0;
+    font-size: 0.875rem;
+}

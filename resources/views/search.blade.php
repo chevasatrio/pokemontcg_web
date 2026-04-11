@@ -3,9 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Results - Pokemon TCG</title>
+    <title>🔴 Search Results - Pokemon TCG</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+        
+        .pokemon-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #0c2340 0%, #1f3a88 45%, #16213e 100%);
@@ -74,17 +82,37 @@
         .search-summary {
             color: #d7d7d7;
         }
+        .pokemon-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .pokemon-title::before {
+            content: '🔴';
+            margin-right: 10px;
+        }
+        
+        .btn-light-outline {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+        .btn-light-outline:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.08);
+        }
     </style>
 </head>
 <body>
     <div class="container page-header">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div>
-                <h1 class="display-6 text-white mb-1">Search Results for "{{ $query }}"</h1>
+                <h1 class=\"pokemon-title display-6 text-white mb-1\">Search Results for \"{{ $query }}\"</h1>
                 <p class="search-summary">{{ count($cards) }} card(s) found using {{ $searchLabel }} search.</p>
             </div>
             <div>
-                <a href="/" class="btn btn-outline-light btn-lg">Back to Search</a>
+                <a href="/" class="btn btn-outline-light btn-lg">← Back to Home</a>
             </div>
         </div>
     </div>
@@ -122,7 +150,7 @@
                                 <h5 class="card-title">{{ $card['name'] }}</h5>
                                 <p class="card-text pack-label mb-3">{{ $card['set']['name'] ?? 'Unknown Set' }}</p>
                                 <div class="mt-auto">
-                                    <a href="/card/{{ urlencode($card['id']) }}" class="btn btn-primary w-100">View Details</a>
+                                    <a href="/card/{{ urlencode($card['id']) }}?from=search&q={{ urlencode($query) }}&filter={{ urlencode($filter) }}" class="btn btn-primary w-100">View Details</a>
                                 </div>
                             </div>
                         </div>
