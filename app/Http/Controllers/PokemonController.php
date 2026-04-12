@@ -19,29 +19,45 @@ class PokemonController extends Controller
         $cards = [];
         $searchLabel = 'Name';
 
+        $error = null;
+
         if ($query) {
             $field = match ($filter) {
                 'type' => 'types',
                 'set' => 'set.name',
+                'rarity' => 'rarity',
+                'subtypes' => 'subtypes',
+                'supertypes' => 'supertypes',
                 default => 'name',
             };
 
             $searchLabel = match ($filter) {
                 'type' => 'Type',
                 'set' => 'Set',
+                'rarity' => 'Rarity',
+                'subtypes' => 'Sub Types',
+                'supertypes' => 'Super Types',
                 default => 'Name',
             };
 
-            $response = Http::withoutVerifying()->get('https://api.pokemontcg.io/v2/cards', [
-                'q' => "{$field}:\"{$query}\""
-            ]);
+            try {
+                $response = Http::withoutVerifying()
+                    ->timeout(15)
+                    ->get('https://api.pokemontcg.io/v2/cards', [
+                        'q' => "{$field}:\"{$query}\""
+                    ]);
 
-            if ($response->successful()) {
-                $cards = $response->json('data', []);
+                if ($response->successful()) {
+                    $cards = $response->json('data', []);
+                } else {
+                    $error = 'Failed to fetch cards from Pokemon TCG API. HTTP ' . $response->status();
+                }
+            } catch (\Exception $e) {
+                $error = 'API request failed: ' . $e->getMessage();
             }
         }
 
-        return view('search', compact('cards', 'query', 'filter', 'searchLabel'));
+        return view('search', compact('cards', 'query', 'filter', 'searchLabel', 'error'));
     }
 
     public function show($id)

@@ -71,6 +71,9 @@ class PokemonController extends Controller
         $field = match ($filter) {
             'type' => 'types',
             'set' => 'set.name',
+            'rarity' => 'rarity',
+            'subtypes' => 'subtypes',
+            'supertypes' => 'supertypes',
             default => 'name',
         };
 

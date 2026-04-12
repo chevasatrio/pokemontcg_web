@@ -34,7 +34,39 @@
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #0d1b2a 0%, #1f4068 45%, #16213e 100%);
+            background-size: 400% 400%;
+            animation: pokemonGradient 15s ease infinite;
             color: #f8f9fa;
+            position: relative;
+            overflow: auto;
+            padding-bottom: 100px; /* Space for footer */
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 0, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pokemonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
         }
         .hero {
             min-height: auto;
@@ -115,6 +147,14 @@
             color: #b0b0b0;
             font-size: 0.875rem;
         }
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .footer a:hover {
+            color: #ffcb05 !important;
+        }
     </style>
 </head>
 <body>
@@ -129,6 +169,9 @@
                         <option value="name">Card Name</option>
                         <option value="type">Card Type</option>
                         <option value="set">Set Name</option>
+                        <option value="rarity">Rarity</option>
+                        <option value="subtypes">Sub Types</option>
+                        <option value="supertypes">Super Types</option>
                     </select>
                     <input type="text" name="q" class="form-control form-control-lg border-0" id="searchInput" placeholder="Search Pokemon cards, e.g. Pikachu" required>
                     <button class="btn btn-primary btn-lg search-button" type="submit">Search</button>
@@ -214,11 +257,108 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Rarity Filter Examples -->
+                <div class="mb-4">
+                    <p class="text-warning fw-bold mb-2">💎 Search by RARITY</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Rare', 'rarity')">
+                                <div class="example-title">Rare</div>
+                                <div class="example-desc">Find all Rare cards</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Common', 'rarity')">
+                                <div class="example-title">Common</div>
+                                <div class="example-desc">Find all Common cards</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Uncommon', 'rarity')">
+                                <div class="example-title">Uncommon</div>
+                                <div class="example-desc">Find all Uncommon cards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtypes Filter Examples -->
+                <div class="mb-4">
+                    <p class="text-primary fw-bold mb-2">🔄 Search by SUB TYPES</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Basic', 'subtypes')">
+                                <div class="example-title">Basic</div>
+                                <div class="example-desc">Find all Basic subtype cards</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Stage 1', 'subtypes')">
+                                <div class="example-title">Stage 1</div>
+                                <div class="example-desc">Find all Stage 1 subtype cards</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Stage 2', 'subtypes')">
+                                <div class="example-title">Stage 2</div>
+                                <div class="example-desc">Find all Stage 2 subtype cards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supertypes Filter Examples -->
+                <div class="mb-4">
+                    <p class="text-danger fw-bold mb-2">⭐ Search by SUPER TYPES</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Pokémon', 'supertypes')">
+                                <div class="example-title">Pokémon</div>
+                                <div class="example-desc">Find all Pokémon supertype cards</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Trainer', 'supertypes')">
+                                <div class="example-title">Trainer</div>
+                                <div class="example-desc">Find all Trainer supertype cards</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="example-card" onclick="search('Energy', 'supertypes')">
+                                <div class="example-title">Energy</div>
+                                <div class="example-desc">Find all Energy supertype cards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <p class="text-muted mt-4">Powered by <strong>PokemonTCG.io</strong></p>
         </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 py-4">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-light mb-3">Pokemon TCG Card Search</h5>
+                    <p class="text-light">Discover and explore Pokemon Trading Card Game cards with our easy-to-use search tool.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-light mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://pokemontcg.io" target="_blank" class="text-light text-decoration-none">Official Pokemon TCG API</a></li>
+                        <li><a href="https://pokemon.com" target="_blank" class="text-light text-decoration-none">Pokemon Official Website</a></li>
+                        <li><a href="https://github.com/chevasatrio/pokemontcg_web" target="_blank" class="text-light text-decoration-none">View on GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <p class="text-light mb-0">&copy; 2026 Pokemon TCG Web App. Built with Laravel & Bootstrap.</p>
+        </div>
+    </footer>
 
     <script>
         function search(query, filter) {

@@ -35,6 +35,21 @@ const Home = () => {
             { title: 'Base Set', desc: 'Find all cards from Base Set' },
             { title: 'Jungle', desc: 'Find all cards from Jungle Set' },
             { title: 'Fossil', desc: 'Find all cards from Fossil Set' }
+        ],
+        rarity: [
+            { title: 'Rare', desc: 'Find all Rare cards' },
+            { title: 'Common', desc: 'Find all Common cards' },
+            { title: 'Uncommon', desc: 'Find all Uncommon cards' }
+        ],
+        subtypes: [
+            { title: 'Basic', desc: 'Find all Basic subtype cards' },
+            { title: 'Stage 1', desc: 'Find all Stage 1 subtype cards' },
+            { title: 'Stage 2', desc: 'Find all Stage 2 subtype cards' }
+        ],
+        supertypes: [
+            { title: 'Pokémon', desc: 'Find all Pokémon supertype cards' },
+            { title: 'Trainer', desc: 'Find all Trainer supertype cards' },
+            { title: 'Energy', desc: 'Find all Energy supertype cards' }
         ]
     };
 
@@ -59,6 +74,9 @@ const Home = () => {
                             <option value="name">Card Name</option>
                             <option value="type">Card Type</option>
                             <option value="set">Set Name</option>
+                            <option value="rarity">Rarity</option>
+                            <option value="subtypes">Sub Types</option>
+                            <option value="supertypes">Super Types</option>
                         </select>
                         <input
                             type="text"
@@ -124,6 +142,60 @@ const Home = () => {
                                     <div
                                         className="example-card"
                                         onClick={() => handleExampleClick(example.title, 'set')}
+                                    >
+                                        <div className="example-title">{example.title}</div>
+                                        <div className="example-desc">{example.desc}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Rarity Filter Examples */}
+                    <div className="mb-4">
+                        <p className="text-warning fw-bold mb-2">💎 Search by RARITY</p>
+                        <div className="row">
+                            {examples.rarity.map((example, index) => (
+                                <div key={index} className="col-md-4 mb-3">
+                                    <div
+                                        className="example-card"
+                                        onClick={() => handleExampleClick(example.title, 'rarity')}
+                                    >
+                                        <div className="example-title">{example.title}</div>
+                                        <div className="example-desc">{example.desc}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Subtypes Filter Examples */}
+                    <div className="mb-4">
+                        <p className="text-primary fw-bold mb-2">🔄 Search by SUB TYPES</p>
+                        <div className="row">
+                            {examples.subtypes.map((example, index) => (
+                                <div key={index} className="col-md-4 mb-3">
+                                    <div
+                                        className="example-card"
+                                        onClick={() => handleExampleClick(example.title, 'subtypes')}
+                                    >
+                                        <div className="example-title">{example.title}</div>
+                                        <div className="example-desc">{example.desc}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Supertypes Filter Examples */}
+                    <div className="mb-4">
+                        <p className="text-danger fw-bold mb-2">⭐ Search by SUPER TYPES</p>
+                        <div className="row">
+                            {examples.supertypes.map((example, index) => (
+                                <div key={index} className="col-md-4 mb-3">
+                                    <div
+                                        className="example-card"
+                                        onClick={() => handleExampleClick(example.title, 'supertypes')}
                                     >
                                         <div className="example-title">{example.title}</div>
                                         <div className="example-desc">{example.desc}</div>

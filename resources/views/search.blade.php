@@ -125,6 +125,9 @@
                         <option value="name" {{ ($filter ?? 'name') === 'name' ? 'selected' : '' }}>Name</option>
                         <option value="type" {{ ($filter ?? '') === 'type' ? 'selected' : '' }}>Type</option>
                         <option value="set" {{ ($filter ?? '') === 'set' ? 'selected' : '' }}>Set</option>
+                        <option value="rarity" {{ ($filter ?? '') === 'rarity' ? 'selected' : '' }}>Rarity</option>
+                        <option value="subtypes" {{ ($filter ?? '') === 'subtypes' ? 'selected' : '' }}>Sub Types</option>
+                        <option value="supertypes" {{ ($filter ?? '') === 'supertypes' ? 'selected' : '' }}>Super Types</option>
                     </select>
                 </div>
                 <div class="col-md-7">
@@ -138,6 +141,9 @@
     </div>
 
     <div class="container">
+        @if(!empty($error))
+            <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger">{{ $error }}</div>
+        @endif
         @if(!empty($cards))
             <div class="row gy-4">
                 @foreach($cards as $card)
